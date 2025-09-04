@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bingo Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <!-- Page 0 -->
+  <div class="page active" id="page0">
+    <h1>Assefa Gashaye's Bingo Game, 2025</h1>
+    <h2>አሰፋ ጋሻዬ ቢንጎ ጨዋታ , 2017</h2>
+    <button onclick="showPage(1)">▶️ Enjoy and Earn Up to 100,000 ETB, Now</button>
+  </div>
+
+  <!-- Page 1: Registration -->
+  <div class="page" id="page1">
+    <form id="regForm">
+      <label>Name</label><input type="text" id="playerName" placeholder="Enter your name">
+      <label>Phone</label><input type="text" id="playerPhone" placeholder="Enter your phone number">
+      <label>Payment</label>
+      <select id="playerPayment">
+        <option value="">Select Payment</option>
+        <option value="25">25 ETB</option>
+        <option value="50">50 ETB</option>
+        <option value="100">100 ETB</option>
+      </select>
+      <label>Select Board (1 to 100)</label><select id="boardSelect"></select>
+      <label>ID</label><input type="text" id="generatedId" readonly>
+      <button type="button" id="startBtn">▶️ Dive in</button>
+    </form>
+  </div>
+
+  <!-- Page 2: Game -->
+  <div class="page" id="page2">
+    <div class="column-labels"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
+    <div class="bingo-board" id="bingoBoard"></div>
+    <div class="controls">
+      <button onclick="prevPage()">🔙 Back</button>
+      <button id="activeBtn">👥 Active: 0</button>
+      <button onclick="goToSummary()">➡️ Next</button>
+    </div>
+    <div id="calledNumber">Waiting for numbers...</div>
+  </div>
+
+  <!-- Page 3: Summary -->
+  <div class="page" id="page3">
+    <div class="summary-form">
+      <input type="text" id="summaryName" readonly>
+      <label>Current ETB</label><input type="text" id="currentETB" readonly>
+      <label>Total ETB</label><input type="text" id="totalETB" readonly>
+      <label>CBE Account #</label><input type="text" id="cbeAccount" value="1000247293281">
+      <label>Withdraw Amount</label><input type="number" id="withdrawAmount" placeholder="Enter Amount to Withdraw" readonly>
+    </div>
+    <div class="controls-summary">
+      <button onclick="showPage(2)">🔙 Back</button>
+      <button id="showWonBtn">💰 Show Won</button>
+      <button id="withdrawBtn" disabled>✅ Withdraw</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
